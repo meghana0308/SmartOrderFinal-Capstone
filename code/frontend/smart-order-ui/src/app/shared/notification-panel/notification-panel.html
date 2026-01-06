@@ -1,0 +1,19 @@
+<div class="notification-panel">
+  <div class="notification-header">
+    <h3>Notifications</h3>
+    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 0.8rem;" (click)="close.emit()">
+      Close
+    </button>
+  </div>
+
+  <div *ngIf="notifications.length === 0" style="padding: 24px; text-align: center; color: var(--text-muted);">
+    No notifications
+  </div>
+
+  <div *ngFor="let n of notifications" class="notification-item" [class.unread]="!n.isRead">
+    <span class="message">{{ n.message }}</span>
+    <button *ngIf="!n.isRead" (click)="markRead(n)">
+      Mark read
+    </button>
+  </div>
+</div>

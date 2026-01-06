@@ -1,0 +1,90 @@
+<div class="page-header-container">
+  <div *ngIf="success" class="success-message">{{ success }}</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+  <div class="page-header">
+    <div class="header-left">
+      <h2 class="page-title">Finance Orders</h2>
+      <p class="page-subtitle">Manage order payments and invoices</p>
+    </div>
+    <div class="header-right">
+      <mat-form-field appearance="outline" class="filter-select">
+        <mat-label>Order Status</mat-label>
+        <mat-select [(value)]="selectedOrderStatus" (selectionChange)="onFilterChange()">
+          <mat-option *ngFor="let status of orderStatusOptions" [value]="status">{{ status }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="filter-select">
+        <mat-label>Payment</mat-label>
+        <mat-select [(value)]="selectedPaymentStatus" (selectionChange)="onFilterChange()">
+          <mat-option *ngFor="let status of paymentStatusOptions" [value]="status">{{ status }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="search-box">
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput (keyup)="applyFilter($event)" placeholder="Search...">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table mat-table [dataSource]="dataSource" matSort>
+
+      <!-- Order ID (Sortable) -->
+      <ng-container matColumnDef="orderId">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Order ID</th>
+        <td mat-cell *matCellDef="let o">
+          <span class="order-id">#{{ o.orderId }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Date -->
+      <ng-container matColumnDef="orderDate">
+        <th mat-header-cell *matHeaderCellDef>Date</th>
+        <td mat-cell *matCellDef="let o">{{ o.orderDate | date:'mediumDate' }}</td>
+      </ng-container>
+
+      <!-- Order Status -->
+      <ng-container matColumnDef="orderStatus">
+        <th mat-header-cell *matHeaderCellDef>Order Status</th>
+        <td mat-cell *matCellDef="let o">
+          <span class="status-badge" [attr.data-status]="o.orderStatus">{{ o.orderStatus }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Payment Mode -->
+      <ng-container matColumnDef="paymentMode">
+        <th mat-header-cell *matHeaderCellDef>Payment Mode</th>
+        <td mat-cell *matCellDef="let o">{{ o.paymentMode }}</td>
+      </ng-container>
+
+      <!-- Payment Status -->
+      <ng-container matColumnDef="paymentStatus">
+        <th mat-header-cell *matHeaderCellDef>Payment Status</th>
+        <td mat-cell *matCellDef="let o">
+          <span class="status-badge" [attr.data-status]="o.paymentStatus">{{ o.paymentStatus }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Total Amount (Sortable) -->
+      <ng-container matColumnDef="totalAmount">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Total</th>
+        <td mat-cell *matCellDef="let o">
+          <span class="price-tag">{{ o.totalAmount | currency:'INR' }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Invoice Action -->
+      <ng-container matColumnDef="invoice">
+        <th mat-header-cell *matHeaderCellDef>Invoice</th>
+        <td mat-cell *matCellDef="let o">
+          <mat-icon *ngIf="o.invoiceId" class="view-icon" (click)="viewInvoice(o.invoiceId)">visibility</mat-icon>
+          <span *ngIf="!o.invoiceId" style="color: #71717a; font-size: 0.8rem;">Pending</span>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+
+    <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+  </div>

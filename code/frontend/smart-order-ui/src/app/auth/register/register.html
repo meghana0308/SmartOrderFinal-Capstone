@@ -1,0 +1,31 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h2 class="auth-title">Create Account</h2>
+
+    <form [formGroup]="form" (ngSubmit)="register($event)" class="auth-form">
+      <div>
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" formControlName="fullName" placeholder="Enter your full name">
+      </div>
+
+      <div>
+        <label for="email">Email Address</label>
+        <input type="email" id="email" formControlName="email" placeholder="Enter your email">
+      </div>
+
+      <div>
+        <label for="password">Password</label>
+        <input type="password" id="password" formControlName="password" placeholder="Create a password">
+      </div>
+
+      <div *ngIf="success" class="success-message">{{ success }}</div>
+      <div *ngIf="error" class="error-message">{{ error }}</div>
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <p class="auth-link">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </p>
+  </div>
+</div>

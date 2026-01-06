@@ -1,0 +1,74 @@
+<div class="modal-backdrop" (click)="cancel()">
+  <div *ngIf="success" class="success-message">{{ success }}</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Edit Order #{{ order.orderId }}</h2>
+      <button class="btn-close" (click)="cancel()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <form [formGroup]="form">
+        <div class="warehouse-alert" *ngIf="warehouseError">
+          <span>⚠️ {{warehouseError}}</span>
+        </div>
+
+        <label>Items</label>
+        <div formArrayName="items" class="order-items">
+          <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="product-row">
+            <div class="field-group">
+              <mat-form-field appearance="outline" class="custom-select-field">
+                <mat-select formControlName="productId">
+                  <mat-select-trigger>
+                    {{ getProductName(item.get('productId')?.value) }}
+                  </mat-select-trigger>
+                  <mat-option [value]="null">Select Product</mat-option>
+                  <mat-option *ngFor="let p of products" [value]="p.id">
+                    <div class="select-option-row">
+                      <div class="option-info">
+                        <span class="option-name">
+                          {{p.name}}
+                          <span class="warehouse-badge" *ngIf="p.warehouseName">{{p.warehouseName}}</span>
+                        </span>
+                      </div>
+                      <span class="option-price">{{p.unitPrice | currency:'INR'}}</span>
+                    </div>
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <div class="field-group" style="max-width: 100px;">
+              <input type="number" formControlName="quantity" min="1" placeholder="Qty">
+            </div>
+
+            <button type="button" class="btn-remove" (click)="removeItem(i)" title="Remove Item">
+              🗑️
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-add" (click)="addItem()">+ Add Item</button>
+
+        <div class="form-group" style="margin-top: 24px;">
+          <label>Payment Mode</label>
+          <select formControlName="paymentMode">
+            <option value="PayLater">Pay Later</option>
+            <option value="PayNow">Pay Now</option>
+          </select>
+        </div>
+
+        <div *ngIf="errorMessage" class="error-message">
+          {{ errorMessage }}
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn-cancel" (click)="cancel()">Cancel</button>
+      <button type="button" class="btn-save" (click)="submit()" [disabled]="submitting || items.length === 0">
+        {{ submitting ? 'Saving...' : 'Save Changes' }}
+      </button>
+    </div>
+  </div>
+</div>

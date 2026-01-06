@@ -1,0 +1,94 @@
+<div class="popup-container" *ngIf="invoice; else loading">
+
+  <!-- Header -->
+  <div class="popup-header">
+    <h2>
+      <mat-icon>receipt</mat-icon>
+      Invoice #{{ invoice.invoiceId }}
+      <span class="status-badge" [class.paid]="invoice.paymentStatus === 'Paid'"
+        [class.pending]="invoice.paymentStatus === 'Pending'">
+        {{ invoice.paymentStatus }}
+      </span>
+    </h2>
+    <button mat-icon-button (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="popup-content">
+
+    <!-- Info Grid -->
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="label">Invoice Date</span>
+        <span class="value">{{ invoice.invoiceDate | date:'medium' }}</span>
+      </div>
+      <div class="info-item">
+        <span class="label">Order Reference</span>
+        <span class="value mono">#{{ invoice.orderId }}</span>
+      </div>
+    </div>
+
+    <!-- Items Table -->
+    <div class="items-table-wrapper">
+      <table mat-table [dataSource]="invoice.items">
+
+        <!-- Product -->
+        <ng-container matColumnDef="product">
+          <th mat-header-cell *matHeaderCellDef> Product </th>
+          <td mat-cell *matCellDef="let item"> {{ item.productName }} </td>
+        </ng-container>
+
+        <!-- Quantity -->
+        <ng-container matColumnDef="qty">
+          <th mat-header-cell *matHeaderCellDef> Qty </th>
+          <td mat-cell *matCellDef="let item"> {{ item.quantity }} </td>
+        </ng-container>
+
+        <!-- Unit Price -->
+        <ng-container matColumnDef="unitPrice">
+          <th mat-header-cell *matHeaderCellDef> Unit Price </th>
+          <td mat-cell *matCellDef="let item"> {{ item.unitPrice | currency:'INR' }} </td>
+        </ng-container>
+
+        <!-- Total -->
+        <ng-container matColumnDef="lineTotal">
+          <th mat-header-cell *matHeaderCellDef> Total </th>
+          <td mat-cell *matCellDef="let item">
+            <strong>{{ item.lineTotal | currency:'INR' }}</strong>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+
+    <!-- Totals -->
+    <div class="totals-section">
+      <div class="total-row">
+        <span class="total-label">Grand Total</span>
+        <span class="total-amount">{{ invoice.totalAmount | currency:'INR' }}</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Actions Footer -->
+  <div class="popup-actions">
+    <button mat-stroked-button (click)="printInvoice()">
+      <mat-icon>print</mat-icon>
+      Print
+    </button>
+    <button mat-raised-button color="primary" (click)="close()">
+      Close
+    </button>
+  </div>
+
+</div>
+
+<ng-template #loading>
+  <div style="display:flex; justify-content:center; align-items:center; height:300px;">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+</ng-template>

@@ -1,0 +1,30 @@
+<div class="category-dialog">
+  <div class="dialog-header">
+    <div class="header-icon" [class.edit-mode]="data?.category">
+      <mat-icon>{{ data?.category ? 'edit' : 'add_circle' }}</mat-icon>
+    </div>
+    <h2>{{ data?.category ? 'Edit Category' : 'Create New Category' }}</h2>
+    <p class="header-subtitle">{{ data?.category ? 'Update the category details below' : 'Add a new category to organize
+      your products' }}</p>
+  </div>
+
+  <div class="dialog-body">
+    <div class="input-group">
+      <label for="categoryName">Category Name</label>
+      <div class="input-wrapper">
+        <mat-icon class="input-icon">label</mat-icon>
+        <input id="categoryName" type="text" [(ngModel)]="name" placeholder="Enter category name" autofocus>
+      </div>
+    </div>
+  </div>
+
+  <div class="dialog-footer">
+    <button class="btn-cancel" (click)="cancel()">
+      Cancel
+    </button>
+    <button class="btn-save" (click)="save()" [disabled]="!name.trim()">
+      <mat-icon>{{ data?.category ? 'check' : 'add' }}</mat-icon>
+      {{ data?.category ? 'Save Changes' : 'Create Category' }}
+    </button>
+  </div>
+</div>

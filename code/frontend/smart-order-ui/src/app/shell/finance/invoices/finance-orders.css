@@ -1,0 +1,151 @@
+/* Page Header */
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #f4f4f5;
+    margin: 0;
+}
+
+.page-subtitle {
+    font-size: 0.9rem;
+    color: #a1a1aa;
+    margin: 0;
+}
+
+/* Filter Select */
+.filter-select {
+    width: 150px;
+}
+
+.filter-select .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+}
+
+/* Search Box */
+.search-box {
+    width: 200px;
+}
+
+.search-box .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+}
+
+/* Table Card */
+.table-card {
+    background: #1c1c24;
+    /* bg-card */
+    border-radius: 16px;
+    /* radius-lg */
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    /* border-light */
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+}
+
+.mat-mdc-header-row {
+    background: #1f1f26 !important;
+    /* bg-tertiary */
+}
+
+.mat-mdc-header-cell {
+    color: #a1a1aa !important;
+    /* text-secondary */
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.mat-mdc-cell {
+    color: #f4f4f5 !important;
+    /* text-primary */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    font-size: 0.9rem !important;
+}
+
+.mat-mdc-row:hover {
+    background: #27272f !important;
+    /* bg-elevated */
+}
+
+/* Specific Columns */
+.order-id {
+    font-family: 'Roboto Mono', monospace;
+    font-weight: 600;
+    color: #06b6d4;
+    /* accent */
+}
+
+.price-tag {
+    font-weight: 600;
+    color: #a78bfa;
+    /* primary-light */
+}
+
+/* Status Badges */
+/* ===== Status Headers (Text Only) ===== */
+.status-badge {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-badge[data-status="Pending"],
+.status-badge[data-status="Processing"] {
+    color: #fbbf24;
+}
+
+.status-badge[data-status="Shipped"] {
+    color: #a78bfa;
+}
+
+.status-badge[data-status="Delivered"],
+.status-badge[data-status="Paid"] {
+    color: #22c55e;
+}
+
+.status-badge[data-status="Cancelled"] {
+    color: #f87171;
+}
+
+/* View Icon Styling */
+.view-icon {
+    color: #06b6d4;
+    /* accent color */
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+}
+
+.view-icon:hover {
+    color: #22d3ee;
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 2px rgba(34, 211, 238, 0.5));
+}

@@ -1,0 +1,128 @@
+<div class="reports-container">
+
+  <!-- Page Title Only -->
+  <div class="page-header">
+    <h1 class="page-title">Sales Analytics</h1>
+  </div>
+
+  <!-- FILTERABLE SECTION (Grouped) -->
+  <div class="report-section-card">
+
+    <!-- Section Header with Filters -->
+    <div class="section-header-row">
+      <h2 class="section-title">
+        <mat-icon>timeline</mat-icon>
+        Performance Overview
+      </h2>
+
+      <div class="date-filters">
+        <input type="date" [(ngModel)]="fromDate" aria-label="From Date">
+        <span style="color:var(--text-muted)">to</span>
+        <input type="date" [(ngModel)]="toDate" aria-label="To Date">
+        <button class="btn-apply" (click)="loadAll()">Apply Filter</button>
+      </div>
+    </div>
+
+    <!-- Summary Cards (Inside the group) -->
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-icon orders">
+          <mat-icon>shopping_bag</mat-icon>
+        </div>
+        <div class="summary-content">
+          <h3>Total Orders</h3>
+          <span class="summary-value">{{totalOrders}}</span>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon revenue">
+          <mat-icon>attach_money</mat-icon>
+        </div>
+        <div class="summary-content">
+          <h3>Total Revenue</h3>
+          <span class="summary-value">{{totalRevenue | currency:'INR'}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Revenue Trend Chart (Inside the group) -->
+    <div class="chart-card-embedded">
+      <div class="chart-header">
+        <h2 class="chart-title">Revenue Trend</h2>
+        <span class="chart-subtitle">Daily sales performance over selected period</span>
+      </div>
+      <div class="canvas-container">
+        <canvas baseChart [data]="lineChartData" [options]="lineChartOptions" [type]="'line'">
+        </canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATICS / OTHER ANALYTICS (Separated) -->
+  <div class="charts-row">
+    <!-- TOP PRODUCTS CHART (Full Width now or split? Let's keep it nicely sized) -->
+    <!-- TOP PRODUCTS CHART (Refactored to HTML Bars for stability) -->
+    <!-- TOP PRODUCTS CHART (Restored Chart.js) -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h2 class="chart-title">Top Products</h2>
+        <span class="chart-subtitle">All-time highest revenue generators</span>
+      </div>
+      <div class="canvas-container">
+        <canvas baseChart [data]="barChartData" [options]="barChartOptions" [type]="'bar'">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- We can force this to match grid of details row below if we want, or simple block. -->
+    <!-- Previous layout had charts-row as grid. Let's keep charts-row reuse or make it full width if alone? -->
+    <!-- The original CSS defined charts-row as 2fr 1fr. Since we removed one chart, this container might look empty on right. -->
+    <!-- Let's simply separate it. I will remove charts-row wrapper for just one item or redefine inline styles. -->
+  </div>
+
+  <!-- Details Row -->
+  <div class="details-row">
+    <!-- SALES BY PRODUCT TABLE -->
+    <div class="details-card">
+      <div class="details-header">
+        <h2 class="details-title">Sales By Product</h2>
+      </div>
+      <table mat-table [dataSource]="salesByProduct">
+        <ng-container matColumnDef="productName">
+          <th mat-header-cell *matHeaderCellDef> Product </th>
+          <td mat-cell *matCellDef="let element"> {{element.productName}} </td>
+        </ng-container>
+        <ng-container matColumnDef="qty">
+          <th mat-header-cell *matHeaderCellDef> Qty Sold </th>
+          <td mat-cell *matCellDef="let element"> {{element.totalQuantitySold}} </td>
+        </ng-container>
+        <ng-container matColumnDef="revenue">
+          <th mat-header-cell *matHeaderCellDef> Revenue </th>
+          <td mat-cell *matCellDef="let element"> <strong>{{element.totalRevenue | currency:'INR'}}</strong> </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="['productName', 'qty', 'revenue']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['productName', 'qty', 'revenue'];"></tr>
+      </table>
+    </div>
+
+    <!-- LOW SELLING PRODUCTS LIST -->
+    <div class="details-card">
+      <div class="details-header">
+        <h2 class="details-title">Low Performing Products</h2>
+      </div>
+      <ul class="low-selling-list" *ngIf="lowProducts.length > 0; else noLowProducts">
+        <li *ngFor="let p of lowProducts" class="list-item">
+          <div class="item-info">{{p.productName}}</div>
+          <div class="item-meta">
+            <span class="item-revenue">{{p.totalRevenue | currency:'INR'}}</span>
+            <span class="item-qty">{{p.totalQuantitySold}} units sold</span>
+          </div>
+        </li>
+      </ul>
+      <ng-template #noLowProducts>
+        <p class="no-data">No low performing products found</p>
+      </ng-template>
+    </div>
+  </div>
+</div>

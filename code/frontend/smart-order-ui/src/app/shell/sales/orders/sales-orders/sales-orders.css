@@ -1,0 +1,114 @@
+.orders-container {
+  padding: 24px;
+}
+
+/* Page Header */
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.page-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Filter Select */
+.filter-select {
+  width: 150px;
+}
+
+.filter-select .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.search-field {
+  width: 200px;
+}
+
+.search-field .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.table-container {
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+table {
+  width: 100%;
+}
+
+th.mat-header-cell {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-weight: 600;
+  padding: 16px;
+}
+
+td.mat-cell {
+  padding: 14px 16px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+tr.mat-row:hover {
+  background: rgba(124, 58, 237, 0.05);
+}
+
+/* Text Only Status Badges */
+.status-badge {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-badge[data-status="Pending"] {
+  color: #FBBF24;
+}
+
+.status-badge[data-status="Processing"] {
+  color: #06B6D4;
+}
+
+.status-badge[data-status="Shipped"] {
+  color: #A78BFA;
+}
+
+.status-badge[data-status="Delivered"] {
+  color: #22C55E;
+}
+
+.status-badge[data-status="Cancelled"] {
+  color: #F87171;
+}
+
+/* Material Paginator Overrides if needed for dark theme compatibility */
+.mat-mdc-paginator {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}

@@ -1,0 +1,67 @@
+/* Header Alignment */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Filter Select */
+.filter-select {
+  width: 150px;
+}
+
+.filter-select .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+/* Detached Search Box */
+/* Detached Search Box styles removed in favor of global .compact-search-field */
+
+/* Remove default padding from form field wrapper to align nicely */
+.search-box .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+/* Status Selector in Table */
+.status-select {
+  width: 160px;
+  font-size: 0.85rem;
+}
+
+.status-select .mat-mdc-form-field-wrapper {
+  padding-bottom: 0;
+}
+
+/* Specific overrides for cleaner table cells */
+.mat-mdc-cell {
+  padding: 12px 24px !important;
+  border-bottom: 1px solid var(--border-light) !important;
+}
+
+/* Enhanced Table Header */
+.mat-mdc-header-row {
+  background: var(--bg-tertiary) !important;
+  border-bottom: 2px solid var(--border-medium) !important;
+}
+
+.mat-mdc-header-cell {
+  padding: 16px 24px !important;
+  color: var(--text-secondary) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.75rem;
+}
+
+/* Ensure icons align */
+.material-icons {
+  vertical-align: middle;
+}

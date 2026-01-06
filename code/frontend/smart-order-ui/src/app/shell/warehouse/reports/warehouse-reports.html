@@ -1,0 +1,58 @@
+<div class="reports-page">
+  <h1 class="page-title">Warehouse Reports</h1>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading">Loading reports...</div>
+
+  <div class="reports-grid" *ngIf="!isLoading">
+
+    <!-- Top Selling Products -->
+    <div class="report-card">
+      <h2>Top Selling Products</h2>
+      <div class="chart-container" *ngIf="topSelling.length > 0; else noTopSelling">
+        <div class="bar-row" *ngFor="let p of topSelling">
+          <span class="bar-label">{{p.productName}}</span>
+          <div class="bar-track">
+            <div class="bar-fill top-bar" [style.width.%]="getRevenuePercentage(p.totalRevenue)"></div>
+          </div>
+          <span class="bar-value">₹{{p.totalRevenue | number}}</span>
+        </div>
+      </div>
+      <ng-template #noTopSelling>
+        <p class="no-data">No sales data available</p>
+      </ng-template>
+    </div>
+
+    <!-- Low Stock Alert -->
+    <div class="report-card">
+      <h2>Low Stock Items ({{lowStock.length}})</h2>
+      <div class="list-container" *ngIf="lowStock.length > 0; else noLowStock">
+        <div class="list-row" *ngFor="let p of lowStock">
+          <span class="list-name">{{p.name}}</span>
+          <span class="list-value warning">{{p.stockQuantity}} left</span>
+        </div>
+      </div>
+      <ng-template #noLowStock>
+        <p class="no-data">All stock levels are healthy</p>
+      </ng-template>
+    </div>
+
+    <!-- Cold Storage (Low Selling) -->
+    <div class="report-card">
+      <h2>Cold Storage (Low Selling)</h2>
+      <div class="chart-container" *ngIf="lowSelling.length > 0; else noCold">
+        <div class="bar-row" *ngFor="let p of lowSelling">
+          <span class="bar-label">{{p.productName}}</span>
+          <div class="bar-track">
+            <div class="bar-fill cold-bar" [style.width.%]="getLowSellingPercentage(p.totalQuantitySold)"></div>
+          </div>
+          <span class="bar-value">{{p.totalQuantitySold}} sold</span>
+        </div>
+      </div>
+      <ng-template #noCold>
+        <p class="no-data">No data available</p>
+      </ng-template>
+    </div>
+
+  </div>
+</div>

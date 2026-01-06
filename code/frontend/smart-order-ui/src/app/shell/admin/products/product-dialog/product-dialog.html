@@ -1,0 +1,67 @@
+<div class="product-dialog">
+  <div class="dialog-header">
+    <div class="header-icon" [class.edit-mode]="data?.product">
+      <mat-icon>{{ data?.product ? 'edit' : 'add_shopping_cart' }}</mat-icon>
+    </div>
+    <h2>{{ data?.product ? 'Edit Product' : 'Add New Product' }}</h2>
+    <p class="header-subtitle">{{ data?.product ? 'Update the product details below' : 'Add a new product to your
+      inventory' }}</p>
+  </div>
+
+  <div class="dialog-body">
+    <div class="input-group">
+      <label for="productName">Product Name</label>
+      <div class="input-wrapper">
+        <mat-icon class="input-icon">inventory_2</mat-icon>
+        <input id="productName" type="text" [(ngModel)]="name" placeholder="Enter product name" autofocus>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label for="productPrice">Price (₹)</label>
+      <div class="input-wrapper">
+        <mat-icon class="input-icon">currency_rupee</mat-icon>
+        <input id="productPrice" type="number" [(ngModel)]="unitPrice" placeholder="Enter price">
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label>Category</label>
+      <div class="select-wrapper">
+        <mat-icon class="input-icon">folder</mat-icon>
+        <mat-select [(ngModel)]="categoryId" class="category-select" placeholder="Select category">
+          <mat-option *ngFor="let c of categories" [value]="c.id">
+            {{ c.name }}
+          </mat-option>
+        </mat-select>
+      </div>
+    </div>
+
+    <div class="input-group" *ngIf="!isEditMode">
+      <label>Warehouse</label>
+      <div class="select-wrapper">
+        <mat-icon class="input-icon">warehouse</mat-icon>
+        <mat-select [(ngModel)]="warehouseId" class="category-select" placeholder="Select warehouse">
+          <mat-option *ngFor="let w of warehouses" [value]="w.id">
+            {{ w.name }}
+          </mat-option>
+        </mat-select>
+      </div>
+    </div>
+
+    <div class="warehouse-info" *ngIf="isEditMode && data?.product?.warehouseName">
+      <mat-icon>warehouse</mat-icon>
+      <span>Warehouse: {{ data.product.warehouseName }}</span>
+    </div>
+  </div>
+
+  <div class="dialog-footer">
+    <button class="btn-cancel" (click)="cancel()">
+      Cancel
+    </button>
+    <button class="btn-save" (click)="save()" [disabled]="!name.trim() || !categoryId || (!isEditMode && !warehouseId)">
+      <mat-icon>{{ data?.product ? 'check' : 'add' }}</mat-icon>
+      {{ data?.product ? 'Save Changes' : 'Add Product' }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,106 @@
+<div class="page-header-container">
+  <div *ngIf="success" class="success-message">{{ success }}</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+  <div class="page-header">
+    <div class="header-left">
+      <h1 class="page-title">Warehouse Orders</h1>
+      <p class="page-subtitle">Manage and track order fulfillment</p>
+    </div>
+    <div class="header-right">
+      <mat-form-field appearance="outline" class="filter-select">
+        <mat-label>Order Status</mat-label>
+        <mat-select [(value)]="selectedOrderStatus" (selectionChange)="onFilterChange()">
+          <mat-option *ngFor="let status of orderStatusOptions" [value]="status">{{ status }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="filter-select">
+        <mat-label>Payment</mat-label>
+        <mat-select [(value)]="selectedPaymentStatus" (selectionChange)="onFilterChange()">
+          <mat-option *ngFor="let status of paymentStatusOptions" [value]="status">{{ status }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="search-box compact-search-field">
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput (keyup)="applyFilter($event)" placeholder="Search orders...">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <!-- Table Header removed as requested, Search is detached -->
+    <div class="table-container">
+      <table mat-table [dataSource]="dataSource" matSort>
+
+        <!-- Order ID -->
+        <ng-container matColumnDef="orderId">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Order ID </th>
+          <td mat-cell *matCellDef="let row">
+            <span class="order-id">#{{ row.orderId }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Order Date -->
+        <ng-container matColumnDef="orderDate">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Date </th>
+          <td mat-cell *matCellDef="let row">{{ row.orderDate | date:'mediumDate' }}</td>
+        </ng-container>
+
+        <!-- Status (Static Badge) -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Status </th>
+          <td mat-cell *matCellDef="let row">
+            <span class="status-badge" [attr.data-status]="row.status">{{ row.status }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Payment Status -->
+        <ng-container matColumnDef="paymentStatus">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Payment </th>
+          <td mat-cell *matCellDef="let row">
+            <span class="status-badge" [attr.data-status]="row.paymentStatus">{{ row.paymentStatus }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Total Amount -->
+        <ng-container matColumnDef="totalAmount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Total </th>
+          <td mat-cell *matCellDef="let row">
+            <span class="price-tag">{{ row.totalAmount | currency:'INR' }}</span>
+          </td>
+        </ng-container>
+
+        <!-- View Details -->
+        <ng-container matColumnDef="view">
+          <th mat-header-cell *matHeaderCellDef> View </th>
+          <td mat-cell *matCellDef="let row">
+            <button mat-icon-button color="accent" (click)="openViewOrder(row)" matTooltip="View Details">
+              <mat-icon>visibility</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <!-- Actions (Edit Status) -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef> Update </th>
+          <td mat-cell *matCellDef="let row">
+            <button mat-icon-button color="primary" (click)="openUpdateDialog(row)" matTooltip="Update Status">
+              <mat-icon>edit_note</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+        <!-- Row shown when there is no matching data. -->
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell" colspan="5" style="padding: 24px; text-align: center; color: var(--text-muted);">
+            No data matching the filter
+          </td>
+        </tr>
+      </table>
+
+      <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 25, 50]" showFirstLastButtons
+        aria-label="Select page of orders"></mat-paginator>
+    </div>
+  </div>

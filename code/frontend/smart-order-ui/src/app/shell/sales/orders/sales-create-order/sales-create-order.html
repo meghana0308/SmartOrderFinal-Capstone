@@ -1,0 +1,149 @@
+<div class="create-order-page">
+  <div *ngIf="success" class="success-message">{{ success }}</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+  <div class="page-container">
+    <div class="page-header">
+      <h1 class="page-title">Create New Order</h1>
+      <p class="page-subtitle">Select customer, add products and place the order</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="order-form">
+      <!-- Customer Selection Card (Sales Only) -->
+      <div class="card customer-card">
+        <div class="card-header">
+          <h2>Customer <span class="required">*</span></h2>
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <label>Select Customer</label>
+            <mat-form-field appearance="outline" class="custom-select-field">
+              <mat-select formControlName="customerId" placeholder="Select a customer">
+                <mat-select-trigger>
+                  {{getCustomerName(form.get('customerId')?.value)}}
+                </mat-select-trigger>
+                <mat-option [value]="null">Select a customer...</mat-option>
+                <mat-option *ngFor="let c of customers" [value]="c.userId">
+                  <div class="select-option-row">
+                    <span class="option-name">{{c.fullName}}</span>
+                    <span class="option-secondary">{{c.email}}</span>
+                  </div>
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Card -->
+      <div class="card products-card">
+        <div class="card-header">
+          <h2>Products ({{products.length}})</h2>
+          <button type="button" class="btn-add" (click)="addItem()">
+            <span class="icon">+</span> Add Product
+          </button>
+        </div>
+
+        <div class="card-body">
+          <div class="warehouse-alert" *ngIf="warehouseError">
+            <mat-icon>error_outline</mat-icon>
+            <span>{{warehouseError}}</span>
+          </div>
+
+          <div formArrayName="items" class="items-list">
+            <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="item-row">
+              <div class="form-group product-select-group">
+                <label>Product</label>
+                <mat-form-field appearance="outline" class="custom-select-field">
+                  <mat-select formControlName="productId" placeholder="Select a product"
+                    (selectionChange)="onProductChange()">
+                    <mat-select-trigger>
+                      {{getProductName(item.get('productId')?.value)}}
+                    </mat-select-trigger>
+                    <mat-option [value]="null">Select a product...</mat-option>
+                    <mat-option *ngFor="let p of products" [value]="p.id">
+                      <div class="select-option-row">
+                        <div class="option-info">
+                          <span class="option-name">
+                            {{p.name}}
+                            <span class="warehouse-badge" *ngIf="p.warehouseName">{{p.warehouseName}}</span>
+                          </span>
+                        </div>
+                        <span class="option-price">{{p.unitPrice | currency:'INR'}}</span>
+                      </div>
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-group quantity-group">
+                <label>Quantity</label>
+                <input type="number" formControlName="quantity" min="1" placeholder="1" (blur)="validateQuantity(i)">
+              </div>
+
+              <div class="item-total">
+                <label>Subtotal</label>
+                <span class="price-display">{{ getItemTotal(item) | currency:'INR' }}</span>
+              </div>
+
+              <button type="button" class="btn-remove" (click)="removeItem(i)" [disabled]="items.length === 1"
+                title="Remove item">
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <div class="empty-items-msg" *ngIf="items.length === 0">
+            No items added. Click "Add Product" to start.
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary & Payment Card -->
+      <div class="card summary-card">
+        <div class="card-header">
+          <h2>Payment & Summary</h2>
+        </div>
+
+        <div class="card-body">
+          <div class="payment-section">
+            <label class="section-label">Payment Mode</label>
+            <div class="payment-options">
+              <label class="payment-option" [class.selected]="form.get('paymentMode')?.value === 'PayLater'">
+                <input type="radio" formControlName="paymentMode" value="PayLater">
+                <div class="option-content">
+                  <span class="option-title">Pay Later</span>
+                  <span class="option-desc">Pay upon delivery or via invoice</span>
+                </div>
+                <div class="check-mark">✓</div>
+              </label>
+
+              <label class="payment-option" [class.selected]="form.get('paymentMode')?.value === 'PayNow'">
+                <input type="radio" formControlName="paymentMode" value="PayNow">
+                <div class="option-content">
+                  <span class="option-title">Pay Now</span>
+                  <span class="option-desc">Complete payment immediately</span>
+                </div>
+                <div class="check-mark">✓</div>
+              </label>
+            </div>
+          </div>
+
+          <div class="order-summary">
+            <div class="summary-row total-row">
+              <span>Total Amount</span>
+              <span class="total-value">{{ totalAmount | currency:'INR' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <button type="submit" class="btn-submit" [disabled]="submitting || form.invalid || totalAmount === 0">
+            <span *ngIf="!submitting">Place Order</span>
+            <span *ngIf="submitting" class="spinner"></span>
+            <span *ngIf="submitting">Processing...</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

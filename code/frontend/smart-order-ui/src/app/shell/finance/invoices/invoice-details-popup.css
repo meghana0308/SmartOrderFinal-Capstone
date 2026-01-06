@@ -1,0 +1,149 @@
+/* Popup Container */
+.popup-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: 85vh;
+    color: #e4e4e7;
+}
+
+/* Header */
+.popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    background: #1f1f26;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.popup-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Status Badge */
+/* Status Badge (Text Only) */
+.status-badge {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-badge.paid {
+    color: #10b981;
+}
+
+.status-badge.pending {
+    color: #f59e0b;
+}
+
+/* Content */
+.popup-content {
+    padding: 24px;
+    overflow-y: auto;
+}
+
+/* Info Grid */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+    padding: 20px;
+    background: #18181b;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.label {
+    color: #a1a1aa;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.value {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.value.mono {
+    font-family: 'Roboto Mono', monospace;
+    color: #c084fc;
+}
+
+/* Items Table */
+.items-table-wrapper {
+    margin-bottom: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+}
+
+th.mat-header-cell {
+    background: #18181b;
+    color: #a1a1aa;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+td.mat-cell {
+    color: #e4e4e7;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.9rem;
+}
+
+/* Totals Section */
+.totals-section {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.total-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 250px;
+}
+
+.total-label {
+    color: #a1a1aa;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.total-amount {
+    color: #10b981;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Actions Footer */
+.popup-actions {
+    padding: 16px 24px;
+    background: #1f1f26;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}

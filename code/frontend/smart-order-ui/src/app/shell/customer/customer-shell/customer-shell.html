@@ -1,0 +1,20 @@
+<app-navbar></app-navbar>
+
+<div class="customer-layout">
+  <aside class="sidebar">
+    <nav class="nav-menu">
+      <a routerLink="/customer" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <mat-icon>receipt_long</mat-icon>
+        <span>My Orders</span>
+      </a>
+      <a routerLink="/customer/create-order" routerLinkActive="active">
+        <mat-icon>add_shopping_cart</mat-icon>
+        <span>Create Order</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

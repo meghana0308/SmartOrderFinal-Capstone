@@ -1,0 +1,20 @@
+<app-navbar></app-navbar>
+
+<div class="shell-container">
+  <aside class="shell-sidebar">
+    <nav class="sidebar-nav">
+      <a routerLink="/finance/dashboard" routerLinkActive="active">
+        <span class="material-icons">dashboard</span>
+        Dashboard
+      </a>
+      <a routerLink="/finance/orders" routerLinkActive="active">
+        <span class="material-icons">shopping_bag</span>
+        Orders
+      </a>
+    </nav>
+  </aside>
+
+  <main class="shell-main">
+    <router-outlet></router-outlet>
+  </main>
+</div>

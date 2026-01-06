@@ -1,0 +1,28 @@
+<app-navbar></app-navbar>
+
+<div class="shell-container">
+  <aside class="shell-sidebar">
+    <nav class="sidebar-nav">
+      <a routerLink="/admin/categories" routerLinkActive="active">
+        <span class="material-icons">category</span>
+        Categories
+      </a>
+      <a routerLink="/admin/products" routerLinkActive="active">
+        <span class="material-icons">inventory_2</span>
+        Products
+      </a>
+      <a routerLink="/admin/users" routerLinkActive="active">
+        <span class="material-icons">people</span>
+        Users
+      </a>
+      <a routerLink="/admin/warehouses" routerLinkActive="active">
+        <span class="material-icons">store_mall_directory</span>
+        Warehouses
+      </a>
+    </nav>
+  </aside>
+
+  <main class="shell-main">
+    <router-outlet></router-outlet>
+  </main>
+</div>

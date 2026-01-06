@@ -1,0 +1,123 @@
+<div class="dialog-header">
+    <h2 mat-dialog-title>Edit Order #{{data.order.orderId}}</h2>
+    <button mat-icon-button (click)="close()" class="close-btn">
+        <mat-icon>close</mat-icon>
+    </button>
+</div>
+
+<mat-dialog-content>
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-state">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Loading details...</p>
+    </div>
+
+    <div *ngIf="!isLoading" class="edit-content">
+
+        <!-- Products Section -->
+        <div class="section-card">
+            <div class="section-header">
+                <h3>Order Items</h3>
+                <button mat-stroked-button color="primary" (click)="addItem()">
+                    <mat-icon>add</mat-icon>
+                    Add Product
+                </button>
+            </div>
+
+            <div class="items-list">
+                <div class="warehouse-alert" *ngIf="warehouseError">
+                    <mat-icon>error_outline</mat-icon>
+                    <span>{{warehouseError}}</span>
+                </div>
+
+                <div *ngFor="let item of orderItems; let i = index" class="item-row">
+                    <div class="item-product">
+                        <label>Product</label>
+                        <mat-form-field appearance="outline" class="custom-select-field">
+                            <mat-select [(ngModel)]="item.productId" (selectionChange)="onProductChange(i)">
+                                <mat-select-trigger>
+                                    {{ getProductName(item.productId) }}
+                                </mat-select-trigger>
+                                <mat-option *ngFor="let p of products" [value]="p.id">
+                                    <div class="select-option-row">
+                                        <div class="option-info">
+                                            <span class="option-name">
+                                                {{p.name}}
+                                                <span class="warehouse-badge"
+                                                    *ngIf="p.warehouseName">{{p.warehouseName}}</span>
+                                            </span>
+                                        </div>
+                                        <span class="option-price">{{p.unitPrice | currency:'INR'}}</span>
+                                    </div>
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="item-qty">
+                        <label>Qty</label>
+                        <input type="number" [(ngModel)]="item.quantity" (ngModelChange)="updateTotal()" />
+                    </div>
+
+                    <div class="item-price">
+                        <label>Unit Price</label>
+                        <span>{{item.unitPrice | currency:'INR'}}</span>
+                    </div>
+
+                    <div class="item-total">
+                        <label>Total</label>
+                        <span>{{item.unitPrice * item.quantity | currency:'INR'}}</span>
+                    </div>
+
+                    <button mat-icon-button color="warn" (click)="removeItem(i)" class="delete-btn" title="Remove Item">
+                        <mat-icon>delete_outline</mat-icon>
+                    </button>
+                </div>
+
+
+                <div *ngIf="orderItems.length === 0" class="empty-items-state">
+                    <mat-icon>inventory_2</mat-icon>
+                    <p>No items in this order. Add a product to get started.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Section -->
+        <div class="section-card">
+            <h3>Payment Details</h3>
+            <div class="payment-options">
+                <label class="payment-option" [class.selected]="paymentMode === 'PayNow'">
+                    <input type="radio" name="paymentMode" [(ngModel)]="paymentMode" value="PayNow">
+                    <div class="option-content">
+                        <span class="option-title">Pay Now</span>
+                        <span class="option-desc">Complete payment immediately</span>
+                    </div>
+                    <mat-icon class="check-icon">check_circle</mat-icon>
+                </label>
+
+                <label class="payment-option" [class.selected]="paymentMode === 'PayLater'">
+                    <input type="radio" name="paymentMode" [(ngModel)]="paymentMode" value="PayLater">
+                    <div class="option-content">
+                        <span class="option-title">Pay Later</span>
+                        <span class="option-desc">Payment due on delivery</span>
+                    </div>
+                    <mat-icon class="check-icon">check_circle</mat-icon>
+                </label>
+            </div>
+        </div>
+
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" *ngIf="!isLoading">
+    <div class="footer-total">
+        <span>Total Amount:</span>
+        <span class="amount">{{totalAmount | currency:'INR'}}</span>
+    </div>
+    <div class="footer-actions">
+        <button mat-button (click)="close()">Cancel</button>
+        <button mat-raised-button color="primary" (click)="save()" [disabled]="!isValid">
+            Save Changes
+        </button>
+    </div>
+</mat-dialog-actions>

@@ -1,0 +1,20 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+
+# Environment files
+appsettings.Development.json
+appsettings.Production.json
+.env
+
+# OS
+.DS_Store
+Thumbs.db

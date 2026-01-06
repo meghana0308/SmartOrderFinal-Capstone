@@ -1,0 +1,24 @@
+<app-navbar></app-navbar>
+
+<div class="shell-container">
+  <aside class="shell-sidebar">
+    <nav class="sidebar-nav">
+      <a routerLink="/sales/orders" routerLinkActive="active">
+        <span class="material-icons">receipt_long</span>
+        Orders
+      </a>
+      <a routerLink="/sales/create-order" routerLinkActive="active">
+        <span class="material-icons">add_shopping_cart</span>
+        Create Order
+      </a>
+      <a routerLink="/sales/reports" routerLinkActive="active">
+        <span class="material-icons">bar_chart</span>
+        Reports
+      </a>
+    </nav>
+  </aside>
+
+  <main class="shell-main">
+    <router-outlet></router-outlet>
+  </main>
+</div>

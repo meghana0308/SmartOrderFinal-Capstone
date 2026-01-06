@@ -1,0 +1,116 @@
+<div class="dashboard-container">
+
+    <div class="header">
+        <h1 class="page-title">Finance Overview</h1>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-grid">
+        <div class="summary-card">
+            <div class="icon-wrapper revenue">
+                <mat-icon>attach_money</mat-icon>
+            </div>
+            <div class="card-content">
+                <span class="label">Total Revenue</span>
+                <span class="value">{{ totalRevenue | currency:'INR' }}</span>
+            </div>
+        </div>
+
+        <!-- Avg Invoice Value -->
+        <div class="summary-card">
+            <div class="icon-wrapper avg">
+                <mat-icon>show_chart</mat-icon>
+            </div>
+            <div class="card-content">
+                <span class="label">Avg Invoice Value</span>
+                <span class="value">{{ avgInvoiceValue | currency:'INR' }}</span>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="icon-wrapper invoices">
+                <mat-icon>receipt_long</mat-icon>
+            </div>
+            <div class="card-content">
+                <span class="label">Total Invoices</span>
+                <span class="value">{{ totalInvoices }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Revenue Trend Chart -->
+    <div class="chart-section" style="margin-bottom: 24px;">
+        <div class="chart-card">
+            <h3>Revenue Trend</h3>
+            <div class="canvas-container">
+                <canvas baseChart [data]="lineChartData" [options]="lineChartOptions" [type]="'line'">
+                </canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Invoices Table -->
+    <div class="table-card">
+        <div class="table-header">
+            <h2 style="margin:0; font-size:1.25rem;">Recent Invoices</h2>
+        </div>
+
+        <table mat-table [dataSource]="dataSource" matSort>
+
+            <!-- Invoice ID -->
+            <ng-container matColumnDef="invoiceId">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Invoice # </th>
+                <td mat-cell *matCellDef="let element">
+                    <span class="order-id">#{{element.invoiceId}}</span>
+                </td>
+            </ng-container>
+
+            <!-- Order ID -->
+            <ng-container matColumnDef="orderId">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Order # </th>
+                <td mat-cell *matCellDef="let element"> #{{element.orderId}} </td>
+            </ng-container>
+
+            <!-- Date -->
+            <ng-container matColumnDef="invoiceDate">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Date </th>
+                <td mat-cell *matCellDef="let element"> {{element.invoiceDate | date:'mediumDate'}} </td>
+            </ng-container>
+
+            <!-- Amount -->
+            <ng-container matColumnDef="totalAmount">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Amount </th>
+                <td mat-cell *matCellDef="let element">
+                    <span class="price-tag">{{element.totalAmount | currency:'INR'}}</span>
+                </td>
+            </ng-container>
+
+            <!-- Status -->
+            <ng-container matColumnDef="paymentStatus">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Status </th>
+                <td mat-cell *matCellDef="let element">
+                    <span class="status-badge" [attr.data-status]="element.paymentStatus">
+                        {{element.paymentStatus}}
+                    </span>
+                </td>
+            </ng-container>
+
+            <!-- Actions -->
+            <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef> Actions </th>
+                <td mat-cell *matCellDef="let element">
+                    <button mat-icon-button color="primary" (click)="viewInvoice(element.invoiceId)"
+                        matTooltip="View Details">
+                        <mat-icon>visibility</mat-icon>
+                    </button>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+    </div>
+
+</div>

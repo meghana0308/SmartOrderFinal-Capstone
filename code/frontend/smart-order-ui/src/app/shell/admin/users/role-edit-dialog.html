@@ -1,0 +1,54 @@
+<div class="role-dialog">
+    <div class="dialog-header">
+        <div class="header-icon">
+            <mat-icon>person</mat-icon>
+        </div>
+        <h2>Change User Role</h2>
+        <p class="header-subtitle">Update role for {{ data.user.email }}</p>
+    </div>
+
+    <div class="dialog-body">
+        <div class="user-info">
+            <div class="user-avatar">{{ data.user.email.charAt(0).toUpperCase() }}</div>
+            <div class="user-details">
+                <span class="user-name">{{ data.user.fullName }}</span>
+                <span class="user-email">{{ data.user.email }}</span>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Select New Role</label>
+            <div class="select-wrapper">
+                <mat-icon class="input-icon">badge</mat-icon>
+                <mat-select [(ngModel)]="selectedRole" class="role-select">
+                    <mat-option *ngFor="let role of roles" [value]="role">
+                        {{ role }}
+                    </mat-option>
+                </mat-select>
+            </div>
+        </div>
+
+        <div class="input-group" *ngIf="isWarehouseManager">
+            <label>Select Warehouse</label>
+            <div class="select-wrapper">
+                <mat-icon class="input-icon">warehouse</mat-icon>
+                <mat-select [(ngModel)]="selectedWarehouseId" class="role-select">
+                    <mat-option *ngFor="let wh of warehouses" [value]="wh.id">
+                        {{ wh.name }}
+                    </mat-option>
+                </mat-select>
+            </div>
+        </div>
+    </div>
+
+    <div class="dialog-footer">
+        <button class="btn-cancel" (click)="cancel()">
+            Cancel
+        </button>
+        <button class="btn-save" (click)="save()" 
+            [disabled]="selectedRole === data.user.role && (!isWarehouseManager || selectedWarehouseId === data.user.warehouseId)">
+            <mat-icon>check</mat-icon>
+            Update Role
+        </button>
+    </div>
+</div>

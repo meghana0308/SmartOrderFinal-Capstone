@@ -1,0 +1,14 @@
+<nav class="navbar">
+  <span class="navbar-brand">Smart Order System</span>
+
+  <div class="navbar-actions">
+    <span class="user-greeting" *ngIf="userName">Hello, {{ userName }}</span>
+    <span class="navbar-icon" (click)="toggleNotifications()" title="Notifications">
+      🔔
+    </span>
+    <button class="navbar-btn" (click)="logout()">Logout</button>
+  </div>
+
+  <app-notification-panel *ngIf="showNotifications" (close)="showNotifications=false">
+  </app-notification-panel>
+</nav>

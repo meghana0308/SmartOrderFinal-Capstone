@@ -1,0 +1,183 @@
+.dashboard-container {
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.page-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #e4e4e7;
+    margin: 0;
+}
+
+/* Summary Cards */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.summary-card {
+    background: #18181b;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.icon-wrapper {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-wrapper mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+}
+
+.icon-wrapper.revenue {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+
+.icon-wrapper.avg {
+    background: rgba(124, 58, 237, 0.1);
+    color: #7c3aed;
+}
+
+.icon-wrapper.pending {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+.icon-wrapper.invoices {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    color: #a1a1aa;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.value {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* Content Grid */
+.content-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 24px;
+}
+
+/* Chart Card */
+.chart-card {
+    background: #18181b;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    height: 400px;
+}
+
+.chart-card h3 {
+    margin: 0 0 20px 0;
+    color: #e4e4e7;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.canvas-container {
+    height: 300px;
+    position: relative;
+}
+
+/* Recent Invoices Card */
+.recent-card {
+    background: #18181b;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+}
+
+.recent-card h3 {
+    margin: 0 0 20px 0;
+    color: #e4e4e7;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* Table Styles */
+table {
+    width: 100%;
+}
+
+.mat-mdc-table {
+    background: transparent;
+}
+
+.mat-mdc-header-cell {
+    color: #a1a1aa;
+    font-weight: 500;
+    font-size: 13px;
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.mat-mdc-cell {
+    color: #e4e4e7;
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-badge.paid {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+
+.status-badge.pending {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-card {
+        height: auto;
+    }
+}
